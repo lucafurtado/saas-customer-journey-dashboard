@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaaS Customer Journey Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Customer Success Operations</p>
+          <h1>SaaS Customer Journey Dashboard</h1>
+          <p class="hero-copy">
+            Executive view of account health, recurring revenue, onboarding,
+            churn risk, and renewal signals for a modern SaaS business.
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="Portfolio positioning">
+          <span>Business and Technology Portfolio</span>
+          <strong>CS | CX | RevOps | Growth Ops</strong>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Executive KPIs">
+        <article class="kpi-card">
+          <span>Current MRR</span>
+          <strong id="total-mrr">$0</strong>
+          <small>Monthly recurring revenue</small>
+        </article>
+        <article class="kpi-card">
+          <span>Active Accounts</span>
+          <strong id="active-customers">0</strong>
+          <small>Customer accounts monitored</small>
+        </article>
+        <article class="kpi-card risk">
+          <span>High-Risk Accounts</span>
+          <strong id="high-risk">0</strong>
+          <small>Prioritized for retention</small>
+        </article>
+        <article class="kpi-card">
+          <span>Average NPS</span>
+          <strong id="average-nps">0</strong>
+          <small>Customer sentiment</small>
+        </article>
+        <article class="kpi-card">
+          <span>Onboarding Completion</span>
+          <strong id="onboarding-completed">0%</strong>
+          <small>Accounts fully activated</small>
+        </article>
+        <article class="kpi-card">
+          <span>Average Health Score</span>
+          <strong id="average-health">0</strong>
+          <small>Account health indicator</small>
+        </article>
+      </section>
+
+      <section class="chart-grid" aria-label="Customer journey charts">
+        <article class="chart-card chart-card-wide">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Revenue</p>
+              <h2>MRR Growth</h2>
+            </div>
+            <span id="mrr-growth-label">Loading...</span>
+          </div>
+          <div id="mrr-growth-chart" class="chart-body"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Retention</p>
+              <h2>Churn Risk</h2>
+            </div>
+          </div>
+          <div id="churn-risk-chart" class="chart-body"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Activation</p>
+              <h2>Onboarding Progress</h2>
+            </div>
+          </div>
+          <div id="onboarding-chart" class="chart-body"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Health</p>
+              <h2>Health Segmentation</h2>
+            </div>
+          </div>
+          <div id="health-chart" class="chart-body"></div>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Customer Portfolio</p>
+            <h2>Account List</h2>
+          </div>
+          <p id="result-count">Loading customers...</p>
+        </div>
+
+        <form class="filters" aria-label="Account filters">
+          <label>
+            Plan
+            <select id="plan-filter" data-field="plan">
+              <option value="All">All plans</option>
+            </select>
+          </label>
+
+          <label>
+            Churn Risk
+            <select id="risk-filter" data-field="churn_risk">
+              <option value="All">All risk levels</option>
+            </select>
+          </label>
+
+          <label>
+            Lifecycle Stage
+            <select id="stage-filter" data-field="lifecycle_stage">
+              <option value="All">All stages</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Segment</th>
+                <th>Plan</th>
+                <th>MRR</th>
+                <th>Stage</th>
+                <th>Onboarding</th>
+                <th>NPS</th>
+                <th>Health</th>
+                <th>Last Login</th>
+                <th>Support Tickets</th>
+                <th>Renewal</th>
+                <th>Risk</th>
+              </tr>
+            </thead>
+            <tbody id="customer-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
