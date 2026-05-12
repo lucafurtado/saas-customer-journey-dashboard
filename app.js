@@ -44,7 +44,7 @@ const displayLabels = {
 let customers = [];
 
 async function loadCustomers() {
-  const response = await fetch("../data/customers.json");
+  const response = await fetch("./customers.json")
 
   if (!response.ok) {
     throw new Error("Customer data request failed");
